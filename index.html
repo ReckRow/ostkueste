@@ -174,6 +174,8 @@ var gf=document.getElementById("gf"),gd=document.getElementById("gd"),gm=documen
 gf.onsubmit=function(e){e.preventDefault();gm.textContent="";var p=gd.value.split("-");if(p.length<3)return;var el=document.getElementById("d"+(+p[2])+"-"+(+p[1]));
 if(!el){gm.textContent="Für diesen Tag gibt es keinen Eintrag (2.1. – 23.2.2027).";return}
 el.scrollIntoView({behavior:"smooth",block:"start"});el.classList.add("fl");setTimeout(function(){el.classList.remove("fl")},2200)};
-gd.onchange=function(){gf.onsubmit(new Event("submit"))};
+var tch=false;function again(){[400,900].forEach(function(ms){setTimeout(function(){var p=gd.value.split("-"),el=document.getElementById("d"+(+p[2])+"-"+(+p[1]));if(el)el.scrollIntoView({block:"start"})},ms)})}
+gd.onchange=function(){tch=true;gf.onsubmit(new Event("submit"));again()};
+gd.addEventListener("blur",function(){if(tch){tch=false;again()}});
 })();
 </script></body></html>
