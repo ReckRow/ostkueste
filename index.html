@@ -56,7 +56,7 @@ footer{text-align:center;color:var(--mu);font-size:12px;padding:0 0 24px}
 <div class="sub" id="sub"></div>
 <div class="leg"><span class="pill">🛏️ <b style="color:var(--h)">Hostel</b></span><span class="pill">🎯 <b style="color:var(--a)">Aktivität</b></span><span class="pill">🚌 <b style="color:var(--t)">Busverbindungen</b></span></div>
 
-<form id="gf" class="go"><label for="gd">📅 Datum</label><input id="gd" type="date" min="2027-01-02" max="2027-02-23" value="2027-01-02"><button type="submit" aria-label="Springen">✓</button></form><div id="gmsg" class="em"></div></header>
+<form id="gf" class="go"><label for="gd">📅 Datum</label><input id="gd" type="date" min="2027-01-02" max="2027-02-23" value="2027-01-02"></form><div id="gmsg" class="em"></div></header>
 <nav id="nav"></nav>
 <main>
 
@@ -174,5 +174,6 @@ var gf=document.getElementById("gf"),gd=document.getElementById("gd"),gm=documen
 gf.onsubmit=function(e){e.preventDefault();gm.textContent="";var p=gd.value.split("-");if(p.length<3)return;var el=document.getElementById("d"+(+p[2])+"-"+(+p[1]));
 if(!el){gm.textContent="Für diesen Tag gibt es keinen Eintrag (2.1. – 23.2.2027).";return}
 el.scrollIntoView({behavior:"smooth",block:"start"});el.classList.add("fl");setTimeout(function(){el.classList.remove("fl")},2200)};
+gd.onchange=function(){gf.onsubmit(new Event("submit"))};
 })();
 </script></body></html>
